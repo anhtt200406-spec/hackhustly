@@ -84,11 +84,11 @@ function SkillRadarChart({ skills }: { skills: SkillMetric[] }) {
         );
       })}
 
-      {/* Data area in warm ember */}
+      {/* Data area in celestial cerulean blue */}
       <polygon
         points={polygonPoints(scorePoints)}
-        fill="rgba(255, 91, 36, 0.22)"
-        stroke="#ff5b24"
+        fill="rgba(56, 182, 220, 0.22)"
+        stroke="#5ec8e8"
         strokeWidth="2"
         strokeLinejoin="round"
       />
@@ -111,15 +111,15 @@ function SkillRadarChart({ skills }: { skills: SkillMetric[] }) {
               cx={valPoint.x}
               cy={valPoint.y}
               r="4.2"
-              fill="#0a0b09"
-              stroke="#ff5b24"
+              fill="#060c14"
+              stroke="#7dd3ed"
               strokeWidth="2"
             />
             <text
               x={labelPoint.x}
               y={labelPoint.y + yOffset - 3}
               textAnchor={anchor}
-              fill="#f1eee6"
+              fill="#f4f8fc"
               fontSize="12"
               fontWeight="600"
               fontFamily="Be Vietnam Pro, sans-serif"
@@ -130,7 +130,7 @@ function SkillRadarChart({ skills }: { skills: SkillMetric[] }) {
               x={labelPoint.x}
               y={labelPoint.y + yOffset + 13}
               textAnchor={anchor}
-              fill="#ff7e52"
+              fill="#7dd3ed"
               fontSize="11.5"
               fontWeight="600"
               fontFamily="JetBrains Mono, monospace"

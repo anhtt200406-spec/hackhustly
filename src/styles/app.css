@@ -22,15 +22,15 @@
   .cosmos-backdrop__glow {
     position: absolute;
     inset-block-start: -18%;
-    inset-inline-end: -10%;
-    width: min(760px, 85vw);
-    height: min(760px, 85vw);
+    inset-inline-end: -8%;
+    width: min(820px, 88vw);
+    height: min(820px, 88vw);
     border-radius: 50%;
     background: radial-gradient(
       circle,
-      rgba(255, 91, 36, 0.085) 0%,
-      rgba(255, 91, 36, 0.025) 38%,
-      transparent 70%
+      rgba(56, 182, 220, 0.14) 0%,
+      rgba(26, 108, 160, 0.06) 40%,
+      transparent 72%
     );
   }
 
@@ -38,8 +38,8 @@
     position: absolute;
     inset-block-end: -22%;
     inset-inline-start: -14%;
-    width: min(820px, 90vw);
-    height: min(820px, 90vw);
+    width: min(860px, 92vw);
+    height: min(860px, 92vw);
     border-radius: 50%;
     background: radial-gradient(
       circle,
@@ -73,8 +73,8 @@
     position: sticky;
     top: 0;
     z-index: 40;
-    background-color: rgba(10, 11, 9, 0.78);
-    backdrop-filter: blur(12px);
+    background-color: rgba(6, 12, 20, 0.80);
+    backdrop-filter: blur(14px);
     border-bottom: 1px solid var(--line);
   }
 
@@ -112,11 +112,15 @@
     text-transform: uppercase;
     color: var(--bone-dim);
     padding-block: 6px;
-    transition: color var(--dur-fast) var(--ease-out);
+    transition: color var(--dur-fast) var(--ease-out), transform var(--dur-fast) var(--ease-out);
   }
 
   .site-nav__link:hover {
     color: var(--bone);
+  }
+
+  .site-nav__link:active {
+    transform: translateY(1px);
   }
 
   .site-nav__link[aria-current='page'] {
@@ -129,7 +133,8 @@
     inset-inline: 0;
     inset-block-end: -2px;
     height: 2px;
-    background-color: var(--accent);
+    background: linear-gradient(90deg, var(--accent), var(--accent-light));
+    box-shadow: 0 0 10px var(--accent-glow);
   }
 
   .brand {
@@ -233,18 +238,18 @@
   .avatar--ember {
     background-color: var(--accent-soft);
     border-color: var(--accent-border);
-    color: #ff8c66;
+    color: var(--accent-light);
   }
 
   .avatar--gold {
     background-color: var(--star-gold-soft);
-    border-color: rgba(229, 184, 92, 0.4);
+    border-color: rgba(232, 190, 107, 0.4);
     color: var(--star-gold);
   }
 
   .avatar--sage {
     background-color: var(--signal-ok-soft);
-    border-color: rgba(94, 196, 145, 0.35);
+    border-color: rgba(79, 209, 165, 0.35);
     color: var(--signal-ok);
   }
 
@@ -370,24 +375,30 @@
     transition:
       background-color var(--dur-fast) var(--ease-out),
       border-color var(--dur-fast) var(--ease-out),
-      color var(--dur-fast) var(--ease-out);
+      color var(--dur-fast) var(--ease-out),
+      transform var(--dur-fast) var(--ease-spring);
   }
 
   .flow-tab:hover {
     color: var(--bone);
-    background-color: rgba(241, 238, 230, 0.05);
+    background-color: rgba(125, 211, 237, 0.08);
+  }
+
+  .flow-tab:active {
+    transform: scale(0.96);
   }
 
   .flow-tab--active {
-    background-color: var(--slab-up);
+    background-color: rgba(56, 182, 220, 0.14);
     border-color: var(--accent-border);
     color: var(--bone);
+    box-shadow: 0 0 18px rgba(56, 182, 220, 0.14);
   }
 
   .flow-tab__num {
     font-family: var(--font-mono);
     font-size: 11px;
-    color: var(--accent);
+    color: var(--accent-light);
   }
 
   /* =========================================================
@@ -406,13 +417,26 @@
 
   .hero__orbit-art {
     position: absolute;
-    inset-block-start: 50%;
-    inset-inline-start: -10%;
+    inset-block-start: 46%;
+    inset-inline-start: -8%;
     transform: translateY(-50%);
     width: min(680px, 95vw);
     height: min(680px, 95vw);
     pointer-events: none;
-    opacity: 0.9;
+    opacity: 0.95;
+
+    @media (prefers-reduced-motion: no-preference) {
+      animation: orbitFloat 14s ease-in-out infinite;
+    }
+  }
+
+  @keyframes orbitFloat {
+    0%, 100% {
+      transform: translateY(-50%) translateX(0);
+    }
+    50% {
+      transform: translateY(calc(-50% - 10px)) translateX(4px);
+    }
   }
 
   .hero__grid {
@@ -440,11 +464,12 @@
   }
 
   .telemetry-card {
-    background-color: rgba(27, 28, 24, 0.86);
+    background-color: rgba(16, 28, 44, 0.84);
     border: 1px solid var(--line);
     border-radius: var(--radius-md);
     padding: 20px 22px;
-    backdrop-filter: blur(8px);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 18px 40px rgba(2, 8, 16, 0.45);
   }
 
   .telemetry-card__top {
@@ -564,8 +589,11 @@
   .scroll-cue__line {
     width: 2px;
     height: 36px;
-    background: linear-gradient(to bottom, var(--accent), transparent);
-    animation: breatheLine 2.4s ease-in-out infinite;
+    background: linear-gradient(to bottom, var(--accent-light), transparent);
+
+    @media (prefers-reduced-motion: no-preference) {
+      animation: breatheLine 2.4s ease-in-out infinite;
+    }
   }
 
   @keyframes breatheLine {
@@ -680,23 +708,26 @@
     border-inline-start: 3px solid transparent;
     transition:
       background-color var(--dur-fast) var(--ease-out),
-      border-color var(--dur-fast) var(--ease-out);
+      border-color var(--dur-fast) var(--ease-out),
+      padding-inline-start var(--dur-fast) var(--ease-out);
   }
 
   .picker__row:hover {
-    background-color: rgba(241, 238, 230, 0.03);
+    background-color: rgba(125, 211, 237, 0.05);
+    padding-inline-start: 22px;
   }
 
   .picker__row[aria-pressed='true'] {
-    background-color: var(--slab);
-    border-inline-start-color: var(--accent);
+    background-color: rgba(16, 28, 44, 0.92);
+    border-inline-start-color: var(--accent-light);
+    padding-inline-start: 22px;
   }
 
   .picker__num {
     font-family: var(--font-mono);
     font-size: 13px;
     font-weight: 600;
-    color: var(--accent);
+    color: var(--accent-light);
   }
 
   .picker__title {
@@ -790,8 +821,8 @@
     border-bottom: 1px solid var(--line);
     background: linear-gradient(
       180deg,
-      rgba(255, 91, 36, 0.045) 0%,
-      rgba(10, 11, 9, 0) 100%
+      rgba(56, 182, 220, 0.08) 0%,
+      rgba(6, 12, 20, 0) 100%
     );
   }
 
@@ -901,7 +932,7 @@
     position: relative;
     border: 1.5px dashed var(--line-strong);
     border-radius: var(--radius-md);
-    background-color: rgba(10, 11, 9, 0.55);
+    background-color: rgba(6, 12, 20, 0.58);
     padding: 40px 24px;
     display: flex;
     flex-direction: column;
@@ -915,8 +946,8 @@
 
   .dropzone--drag,
   .dropzone--filled {
-    border-color: var(--accent);
-    background-color: rgba(255, 91, 36, 0.05);
+    border-color: var(--accent-light);
+    background-color: rgba(56, 182, 220, 0.07);
   }
 
   .dropzone__icon {
@@ -993,16 +1024,23 @@
     gap: 4px;
     transition:
       border-color var(--dur-fast) var(--ease-out),
-      background-color var(--dur-fast) var(--ease-out);
+      background-color var(--dur-fast) var(--ease-out),
+      transform var(--dur-fast) var(--ease-spring);
   }
 
   .choice-tile:hover {
     border-color: var(--line-strong);
+    background-color: rgba(22, 38, 59, 0.72);
+  }
+
+  .choice-tile:active {
+    transform: scale(0.985);
   }
 
   .choice-tile[aria-pressed='true'] {
-    border-color: var(--accent);
+    border-color: var(--accent-light);
     background-color: var(--accent-soft);
+    box-shadow: 0 0 18px rgba(56, 182, 220, 0.14);
   }
 
   .choice-tile__title {
@@ -1116,14 +1154,15 @@
 
   .pass-card {
     position: relative;
-    background: linear-gradient(165deg, var(--slab) 0%, #141512 100%);
+    background: linear-gradient(165deg, var(--slab) 0%, #0a1524 100%);
     border: 1px solid var(--line-strong);
-    border-top: 3px solid var(--accent);
+    border-top: 3px solid var(--accent-light);
     border-radius: var(--radius-md);
     padding: 24px;
     display: flex;
     flex-direction: column;
     gap: 20px;
+    box-shadow: 0 18px 44px rgba(2, 8, 18, 0.5);
   }
 
   .pass-card__head {
@@ -1342,8 +1381,9 @@
   }
 
   .mission-card--selected {
-    border-color: var(--accent-border);
-    background-color: #1f1e1a;
+    border-color: var(--accent-light);
+    background-color: rgba(20, 38, 60, 0.95);
+    box-shadow: 0 0 22px rgba(56, 182, 220, 0.14);
   }
 
   .mission-card__top {
@@ -1364,7 +1404,7 @@
     font-weight: 900;
     font-style: italic;
     line-height: 0.9;
-    color: var(--accent);
+    color: var(--accent-light);
   }
 
   .mission-card__note {
@@ -1451,8 +1491,8 @@
     width: 34px;
     height: 34px;
     border-radius: var(--radius-xs);
-    background-color: rgba(255, 91, 36, 0.18);
-    color: var(--accent);
+    background-color: rgba(56, 182, 220, 0.18);
+    color: var(--accent-light);
     display: grid;
     place-items: center;
     flex-shrink: 0;

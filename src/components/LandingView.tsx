@@ -14,29 +14,68 @@ export function LandingView({ profile, onNavigate }: LandingViewProps) {
   return (
     <div>
       {/* =========================================================
-          HERO — Near-black obsidian canvas, orbital geometry, flush-right headline
+          HERO — Deep space navy canvas, ringed planet schematic, flush-right headline
           ========================================================= */}
       <section className="hero">
-        {/* Clean restrained space orbital schematic */}
+        {/* Serene celestial planet + orbital rings inspired by reference */}
         <svg className="hero__orbit-art" viewBox="0 0 680 680" fill="none" aria-hidden="true">
-          <circle cx="310" cy="340" r="260" stroke="rgba(241, 238, 230, 0.07)" strokeWidth="1" />
+          <defs>
+            <radialGradient id="planetCore" cx="35%" cy="32%" r="65%">
+              <stop offset="0%" stopColor="#6cd2ee" stopOpacity="0.34" />
+              <stop offset="48%" stopColor="#207ba3" stopOpacity="0.18" />
+              <stop offset="100%" stopColor="#060c14" stopOpacity="0.02" />
+            </radialGradient>
+            <radialGradient id="planetHalo" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stopColor="#38b6dc" stopOpacity="0.18" />
+              <stop offset="100%" stopColor="#38b6dc" stopOpacity="0" />
+            </radialGradient>
+          </defs>
+          <circle cx="310" cy="340" r="275" fill="url(#planetHalo)" />
+          <circle cx="310" cy="340" r="252" stroke="rgba(125, 211, 237, 0.10)" strokeWidth="1" />
           <circle
             cx="310"
             cy="340"
-            r="190"
-            stroke="rgba(241, 238, 230, 0.09)"
+            r="188"
+            stroke="rgba(125, 211, 237, 0.14)"
             strokeWidth="1"
             strokeDasharray="4 8"
           />
-          <circle cx="310" cy="340" r="118" stroke="rgba(255, 91, 36, 0.22)" strokeWidth="1" />
-          <circle cx="310" cy="340" r="42" fill="rgba(255, 91, 36, 0.06)" stroke="rgba(255, 91, 36, 0.45)" strokeWidth="1.2" />
-          {/* Orbiting beacon dots */}
-          <circle cx="498" cy="248" r="5" fill="#ff5b24" />
-          <circle cx="170" cy="212" r="3.5" fill="#f1eee6" fillOpacity="0.65" />
-          <circle cx="390" cy="512" r="3" fill="#e5b85c" fillOpacity="0.8" />
+          {/* Tilted Saturn-like orbital rings */}
+          <ellipse
+            cx="310"
+            cy="340"
+            rx="235"
+            ry="76"
+            transform="rotate(-22 310 340)"
+            stroke="rgba(125, 211, 237, 0.24)"
+            strokeWidth="1.2"
+          />
+          <ellipse
+            cx="310"
+            cy="340"
+            rx="208"
+            ry="62"
+            transform="rotate(-22 310 340)"
+            stroke="rgba(244, 248, 252, 0.12)"
+            strokeWidth="1"
+          />
+          {/* Celestial sphere */}
+          <circle
+            cx="310"
+            cy="340"
+            r="102"
+            fill="url(#planetCore)"
+            stroke="rgba(125, 211, 237, 0.36)"
+            strokeWidth="1.2"
+          />
+          {/* Small moon + starlight glints */}
+          <circle cx="486" cy="244" r="7" fill="#38b6dc" fillOpacity="0.65" />
+          <circle cx="486" cy="244" r="14" stroke="rgba(125, 211, 237, 0.22)" strokeWidth="1" />
+          <circle cx="170" cy="212" r="3.5" fill="#f4f8fc" fillOpacity="0.72" />
+          <circle cx="390" cy="512" r="2.8" fill="#e8be6b" fillOpacity="0.82" />
           {/* Subtle coordinate hairlines */}
-          <line x1="50" y1="340" x2="570" y2="340" stroke="rgba(241, 238, 230, 0.05)" />
-          <line x1="310" y1="80" x2="310" y2="600" stroke="rgba(241, 238, 230, 0.05)" />
+          <line x1="50" y1="340" x2="570" y2="340" stroke="rgba(125, 211, 237, 0.06)" />
+          <line x1="310" y1="80" x2="310" y2="600" stroke="rgba(125, 211, 237, 0.06)" />
         </svg>
 
         <div className="container hero__grid">
@@ -123,12 +162,12 @@ export function LandingView({ profile, onNavigate }: LandingViewProps) {
             <span>Dành cho sinh viên Đại học, HS THPT &amp; Ban tổ chức cuộc thi tại Việt Nam</span>
           </div>
 
-          <div className="scroll-cue" aria-hidden="true">
+          <a href="#problem-section" className="scroll-cue" aria-label="Cuộn xuống phần giới thiệu">
             <span className="mono" style={{ fontSize: '10px', letterSpacing: '0.16em', color: 'var(--bone-faint)' }}>
               CUỘN XUỐNG
             </span>
             <span className="scroll-cue__line" />
-          </div>
+          </a>
 
           <span className="mono" style={{ fontSize: '11.5px', color: 'var(--bone-faint)' }}>
             HACK@HUSTLY PROTOTYPE
@@ -139,9 +178,9 @@ export function LandingView({ profile, onNavigate }: LandingViewProps) {
       {/* =========================================================
           BAND 2: METRICS & PAIN POINTS SOLVED (Coal band)
           ========================================================= */}
-      <section className="band band--coal">
+      <section id="problem-section" className="band band--coal">
         <div className="container">
-          <div className="section-head">
+          <div className="section-head reveal">
             <div>
               <span className="eyebrow" style={{ marginBottom: '12px' }}>
                 <span className="eyebrow__dot" />
@@ -159,7 +198,7 @@ export function LandingView({ profile, onNavigate }: LandingViewProps) {
             </p>
           </div>
 
-          <div className="stats-grid">
+          <div className="stats-grid reveal">
             <div className="stat-card">
               <div className="stat-num ember">10×</div>
               <div className="stat-card__label">Nhanh hơn việc điền thủ công 12 trường hồ sơ cũ</div>
@@ -178,7 +217,7 @@ export function LandingView({ profile, onNavigate }: LandingViewProps) {
             </div>
           </div>
 
-          <div className="pain-grid">
+          <div className="pain-grid reveal">
             <article className="surface-card pain-card">
               <span className="pain-card__num">01 / ZERO-FRICTION</span>
               <h3 className="pain-card__title">Xóa ma sát đầu vào</h3>
@@ -214,7 +253,7 @@ export function LandingView({ profile, onNavigate }: LandingViewProps) {
           ========================================================= */}
       <section className="band band--night">
         <div className="container">
-          <div className="section-head">
+          <div className="section-head reveal">
             <div>
               <span className="eyebrow" style={{ marginBottom: '12px' }}>
                 <span className="eyebrow__dot" />
@@ -252,7 +291,7 @@ export function LandingView({ profile, onNavigate }: LandingViewProps) {
             </div>
 
             {/* Right: Stage card with bone fact callout (inspired by design.md) */}
-            <div className="picker__stage">
+            <div key={currentFlow.id} className="picker__stage flow-stage-enter">
               <div className="picker__stage-head">
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
                   <span className="badge badge--ember">
@@ -301,7 +340,7 @@ export function LandingView({ profile, onNavigate }: LandingViewProps) {
           ========================================================= */}
       <section className="band band--coal">
         <div className="container">
-          <div className="section-head">
+          <div className="section-head reveal">
             <div>
               <span className="eyebrow" style={{ marginBottom: '12px' }}>
                 <span className="eyebrow__dot" />
@@ -317,6 +356,7 @@ export function LandingView({ profile, onNavigate }: LandingViewProps) {
           </div>
 
           <div
+            className="reveal"
             style={{
               display: 'grid',
               gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))',

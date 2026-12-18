@@ -4,35 +4,38 @@
   :root {
     color-scheme: dark;
 
-    /* Core dark palette from fitness-gym-design-language.md */
-    --night: #0a0b09;
-    --coal: #121310;
-    --slab: #1b1c18;
-    --slab-up: #25261f;
-    --ink: #11120f;
+    /* Deep Space Obsidian-Navy Palette (inspired by celestial blue reference) */
+    --night: #060c14;
+    --coal: #0a1320;
+    --slab: #101c2c;
+    --slab-up: #16263b;
+    --ink: #04101a;
 
-    /* Warm bone neutrals for high legibility on obsidian */
-    --bone: #f1eee6;
-    --bone-dim: rgba(241, 238, 230, 0.72);
-    --bone-faint: rgba(241, 238, 230, 0.48);
-    --stone: #8c897f;
+    /* Crisp Starlight White & Ice-Tinted Neutrals */
+    --bone: #f4f8fc;
+    --bone-dim: rgba(214, 230, 245, 0.76);
+    --bone-faint: rgba(168, 198, 226, 0.52);
+    --stone: #7d9ab6;
 
     /* Structural hairlines */
-    --line: rgba(241, 238, 230, 0.13);
-    --line-strong: rgba(241, 238, 230, 0.30);
+    --line: rgba(136, 194, 238, 0.14);
+    --line-strong: rgba(136, 194, 238, 0.30);
 
-    /* Ember primary accent (thruster / beacon) */
-    --accent: #ff5b24;
-    --accent-deep: #c8400f;
-    --accent-soft: rgba(255, 91, 36, 0.12);
-    --accent-border: rgba(255, 91, 36, 0.42);
+    /* Celestial Blue Primary Accent (calm, legible, natural cosmic tone) */
+    --accent: #38b6dc;
+    --accent-light: #7dd3ed;
+    --accent-deep: #1e7ea3;
+    --accent-soft: rgba(56, 182, 220, 0.12);
+    --accent-border: rgba(102, 204, 236, 0.42);
+    --accent-glow: rgba(56, 182, 220, 0.24);
 
-    /* Natural cosmic semantic accents (restrained, zero neon clutter) */
-    --cosmos-haze: rgba(110, 132, 168, 0.08);
-    --star-gold: #e5b85c;
-    --star-gold-soft: rgba(229, 184, 92, 0.12);
-    --signal-ok: #5ec491;
-    --signal-ok-soft: rgba(94, 196, 145, 0.11);
+    /* Secondary Natural Cosmic Accents */
+    --cosmos-haze: rgba(28, 92, 148, 0.16);
+    --cosmos-nebula: rgba(56, 182, 220, 0.12);
+    --star-gold: #e8be6b;
+    --star-gold-soft: rgba(232, 190, 107, 0.12);
+    --signal-ok: #4fd1a5;
+    --signal-ok-soft: rgba(79, 209, 165, 0.12);
 
     /* Typography — Barlow Condensed (full native Vietnamese) + Be Vietnam Pro */
     --font-display: 'Barlow Condensed', system-ui, -apple-system, sans-serif;
@@ -40,21 +43,23 @@
     --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
 
     /* Radii — crisp architectural corners with natural softness */
-    --radius-xs: 4px;
-    --radius-sm: 6px;
-    --radius-md: 10px;
-    --radius-lg: 14px;
+    --radius-xs: 6px;
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 16px;
     --radius-full: 999px;
 
     /* Spacing & container */
     --container-max: 1320px;
     --page-pad: 18px;
-    --section-gap: clamp(64px, 8vw, 116px);
+    --section-gap: clamp(64px, 8vw, 112px);
 
-    /* Motion */
+    /* Smooth Motion Curves */
     --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
-    --dur-fast: 160ms;
-    --dur-med: 280ms;
+    --ease-spring: cubic-bezier(0.34, 1.45, 0.64, 1);
+    --dur-fast: 170ms;
+    --dur-med: 320ms;
+    --dur-slow: 560ms;
   }
 
   @media (min-width: 760px) {
@@ -78,10 +83,13 @@
   }
 
   html {
-    scroll-behavior: smooth;
     -webkit-text-size-adjust: 100%;
     background-color: var(--night);
     color: var(--bone);
+
+    @media (prefers-reduced-motion: no-preference) {
+      scroll-behavior: smooth;
+    }
   }
 
   body {
@@ -139,11 +147,11 @@
   }
 
   :focus-visible {
-    outline: 2px solid var(--accent);
+    outline: 2px solid var(--accent-light);
     outline-offset: 3px;
   }
 
-  /* Custom subtle dark scrollbars */
+  /* Custom subtle dark cosmic scrollbars */
   ::-webkit-scrollbar {
     width: 8px;
     height: 8px;
@@ -159,10 +167,10 @@
   }
 
   ::-webkit-scrollbar-thumb:hover {
-    background: var(--stone);
+    background: var(--accent-deep);
   }
 
-  /* Native Modal Dialog rules (Modern Web Guidance) */
+  /* Native Modal Dialog rules with smooth top-layer entry/exit (Modern Web Guidance) */
   dialog:modal {
     overscroll-behavior: contain;
     margin: auto;
@@ -174,27 +182,35 @@
     max-width: min(860px, calc(100vw - 24px));
     max-height: min(90dvh, 880px);
     width: 100%;
-    box-shadow: 0 32px 80px rgba(0, 0, 0, 0.72);
+    box-shadow:
+      0 32px 84px rgba(2, 6, 14, 0.82),
+      0 0 0 1px rgba(125, 211, 237, 0.08);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    dialog[open] {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      transition:
+        opacity 220ms var(--ease-out),
+        transform 260ms var(--ease-out),
+        overlay 220ms var(--ease-out) allow-discrete,
+        display 220ms var(--ease-out) allow-discrete;
+    }
+
+    @starting-style {
+      dialog[open] {
+        opacity: 0;
+        transform: translateY(14px) scale(0.98);
+      }
+    }
   }
 
   dialog::backdrop {
     overflow: hidden;
     overscroll-behavior: contain;
-    background-color: rgba(6, 7, 6, 0.78);
-    backdrop-filter: blur(6px);
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    html {
-      scroll-behavior: auto;
-    }
-    *,
-    *::before,
-    *::after {
-      animation-duration: 0.01ms !important;
-      animation-iteration-count: 1 !important;
-      transition-duration: 0.01ms !important;
-    }
+    background-color: rgba(4, 10, 18, 0.78);
+    backdrop-filter: blur(8px);
   }
 
   @media (forced-colors: active) {
@@ -221,11 +237,11 @@
   }
 
   .band--night {
-    background-color: var(--night);
+    background-color: transparent;
   }
 
   .band--coal {
-    background-color: var(--coal);
+    background-color: rgba(10, 19, 32, 0.78);
     border-block: 1px solid var(--line);
   }
 
@@ -250,12 +266,75 @@
     max-width: 440px;
     color: var(--bone-dim);
     font-size: 15.5px;
-    line-height: 1.6;
+    line-height: 1.62;
   }
 }
 
 @layer components {
-  /* Typography roles */
+  /* Scroll progress hairline at top of viewport (Scroll-Driven Animation with progressive enhancement) */
+  .scroll-progress {
+    position: fixed;
+    inset-block-start: 0;
+    inset-inline: 0;
+    height: 2px;
+    z-index: 60;
+    background: linear-gradient(90deg, var(--accent-deep), var(--accent-light));
+    transform-origin: 0% 50%;
+    transform: scaleX(0);
+    pointer-events: none;
+  }
+
+  @supports (animation-timeline: scroll()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .scroll-progress {
+        animation: scrollProgressGrow linear both;
+        animation-timeline: scroll(root block);
+      }
+    }
+  }
+
+  @keyframes scrollProgressGrow {
+    from {
+      transform: scaleX(0);
+    }
+    to {
+      transform: scaleX(1);
+    }
+  }
+
+  /* Smooth view & scroll reveal transitions */
+  @media (prefers-reduced-motion: no-preference) {
+    .flow-stage-enter {
+      animation: flowStageIn 340ms var(--ease-out) both;
+    }
+
+    @keyframes flowStageIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition:
+        opacity 520ms var(--ease-out),
+        transform 560ms var(--ease-out);
+      transition-delay: var(--reveal-delay, 0ms);
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  /* Typography roles — crisp white + celestial blue accents */
   .eyebrow {
     display: inline-flex;
     align-items: center;
@@ -265,7 +344,7 @@
     font-weight: 700;
     letter-spacing: 0.14em;
     text-transform: uppercase;
-    color: var(--bone-dim);
+    color: var(--accent-light);
   }
 
   .eyebrow__dot {
@@ -273,6 +352,7 @@
     height: 7px;
     border-radius: var(--radius-full);
     background-color: var(--accent);
+    box-shadow: 0 0 10px var(--accent-glow);
     flex-shrink: 0;
   }
 
@@ -317,12 +397,13 @@
     color: var(--bone);
   }
 
+  /* Accent text spans (sky blue — calm & legible against dark navy) */
   .ember {
-    color: var(--accent);
+    color: var(--accent-light);
   }
 
   .ember-italic {
-    color: var(--accent);
+    color: var(--accent-light);
     font-style: italic;
   }
 
@@ -341,8 +422,10 @@
     font-variant-numeric: tabular-nums;
   }
 
-  /* Buttons — faithful to design.md (52px tall, condensed caps, crisp radius, arrow, bone hover on dark) */
+  /* Tactile Buttons — smooth sky-blue gradient primary, soft press feedback, arrow glide */
   .btn {
+    position: relative;
+    overflow: hidden;
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -361,7 +444,33 @@
       background-color var(--dur-fast) var(--ease-out),
       color var(--dur-fast) var(--ease-out),
       border-color var(--dur-fast) var(--ease-out),
-      transform var(--dur-fast) var(--ease-out);
+      box-shadow var(--dur-med) var(--ease-out),
+      transform var(--dur-fast) var(--ease-spring);
+  }
+
+  .btn svg {
+    transition: transform var(--dur-fast) var(--ease-out);
+  }
+
+  .btn:hover:not(:disabled) svg:last-child {
+    transform: translateX(3px);
+  }
+
+  .btn::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at center, rgba(255, 255, 255, 0.28) 0%, transparent 65%);
+    opacity: 0;
+    transform: scale(0.4);
+    pointer-events: none;
+    transition: opacity 280ms var(--ease-out), transform 360ms var(--ease-out);
+  }
+
+  .btn:active:not(:disabled)::after {
+    opacity: 1;
+    transform: scale(1.6);
+    transition: opacity 0ms, transform 0ms;
   }
 
   .btn--lg {
@@ -378,26 +487,31 @@
   }
 
   .btn--primary {
-    background-color: var(--accent);
+    background: linear-gradient(135deg, #4bc4e8 0%, #2692bb 100%);
     color: var(--ink);
-    border: 1.5px solid var(--accent);
+    border: 1.5px solid rgba(125, 211, 237, 0.65);
+    box-shadow: 0 6px 22px rgba(38, 146, 187, 0.26);
   }
 
   .btn--primary:hover:not(:disabled) {
-    background-color: var(--bone);
+    background: linear-gradient(135deg, #f4f8fc 0%, #d9eef8 100%);
     border-color: var(--bone);
     color: var(--ink);
+    box-shadow: 0 10px 28px rgba(125, 211, 237, 0.30);
+    transform: translateY(-1px);
   }
 
   .btn--ghost {
-    background-color: transparent;
+    background-color: rgba(16, 28, 44, 0.45);
     color: var(--bone);
     border: 1.5px solid var(--line-strong);
   }
 
   .btn--ghost:hover:not(:disabled) {
-    border-color: var(--bone);
-    background-color: rgba(241, 238, 230, 0.06);
+    border-color: var(--accent-light);
+    background-color: rgba(56, 182, 220, 0.12);
+    color: var(--bone);
+    transform: translateY(-1px);
   }
 
   .btn--subtle {
@@ -408,13 +522,14 @@
 
   .btn--subtle:hover:not(:disabled) {
     background-color: var(--slab-up);
-    border-color: var(--line-strong);
+    border-color: var(--accent-border);
+    transform: translateY(-1px);
   }
 
   .btn--success {
     background-color: var(--signal-ok-soft);
     color: var(--signal-ok);
-    border: 1.5px solid rgba(94, 196, 145, 0.4);
+    border: 1.5px solid rgba(79, 209, 165, 0.44);
   }
 
   .btn:disabled {
@@ -423,10 +538,10 @@
   }
 
   .btn:active:not(:disabled) {
-    transform: translateY(1px);
+    transform: translateY(1px) scale(0.975);
   }
 
-  /* Chips — rounded-full, 1.5px outline, pressed fills ember on dark */
+  /* Chips — rounded-full, smooth press bounce & celestial blue active state */
   .chip {
     display: inline-flex;
     align-items: center;
@@ -434,7 +549,7 @@
     padding: 7px 14px;
     border-radius: var(--radius-full);
     border: 1.5px solid var(--line-strong);
-    background-color: transparent;
+    background-color: rgba(16, 28, 44, 0.45);
     color: var(--bone-dim);
     font-family: var(--font-body);
     font-size: 12px;
@@ -445,19 +560,27 @@
     transition:
       background-color var(--dur-fast) var(--ease-out),
       border-color var(--dur-fast) var(--ease-out),
-      color var(--dur-fast) var(--ease-out);
+      color var(--dur-fast) var(--ease-out),
+      box-shadow var(--dur-fast) var(--ease-out),
+      transform var(--dur-fast) var(--ease-spring);
   }
 
   .chip:hover:not(:disabled) {
-    border-color: var(--bone);
+    border-color: var(--accent-light);
     color: var(--bone);
+    background-color: rgba(56, 182, 220, 0.10);
+  }
+
+  .chip:active:not(:disabled) {
+    transform: scale(0.95);
   }
 
   .chip[aria-pressed='true'],
   .chip--active {
     background-color: var(--accent);
-    border-color: var(--accent);
+    border-color: var(--accent-light);
     color: var(--ink);
+    box-shadow: 0 4px 16px rgba(56, 182, 220, 0.28);
   }
 
   .chip--muted {
@@ -474,20 +597,30 @@
 
   /* Surfaces */
   .surface-card {
-    background-color: var(--slab);
+    background-color: rgba(16, 28, 44, 0.84);
     border: 1px solid var(--line);
     border-radius: var(--radius-md);
     corner-shape: squircle;
+    backdrop-filter: blur(8px);
     transition:
-      border-color var(--dur-fast) var(--ease-out),
-      background-color var(--dur-fast) var(--ease-out);
+      border-color var(--dur-med) var(--ease-out),
+      background-color var(--dur-med) var(--ease-out),
+      box-shadow var(--dur-med) var(--ease-out),
+      transform var(--dur-med) var(--ease-out);
   }
 
   .surface-card--interactive:hover {
-    border-color: var(--line-strong);
+    border-color: var(--accent-border);
+    background-color: rgba(20, 35, 54, 0.92);
+    box-shadow: 0 14px 36px rgba(3, 10, 20, 0.45);
+    transform: translateY(-2px);
   }
 
-  /* Underline inputs (from design.md) */
+  .surface-card--interactive:active {
+    transform: translateY(0) scale(0.992);
+  }
+
+  /* Underline inputs (from design.md, glowing sky-blue on focus) */
   .field {
     display: flex;
     flex-direction: column;
@@ -513,11 +646,11 @@
     font-size: 15px;
     line-height: 1.5;
     border-radius: 0;
-    transition: border-color var(--dur-fast) var(--ease-out);
+    transition: border-color var(--dur-fast) var(--ease-out), background-color var(--dur-fast) var(--ease-out);
   }
 
   .field__textarea {
-    background-color: rgba(10, 11, 9, 0.45);
+    background-color: rgba(6, 12, 20, 0.55);
     border: 1px solid var(--line);
     border-bottom: 2px solid var(--line-strong);
     border-radius: var(--radius-sm);
@@ -534,7 +667,7 @@
   .field__input:focus,
   .field__textarea:focus {
     outline: none;
-    border-bottom-color: var(--accent);
+    border-bottom-color: var(--accent-light);
   }
 
   /* Status pill badges */
@@ -553,20 +686,20 @@
 
   .badge--ember {
     background-color: var(--accent-soft);
-    color: #ff7e52;
+    color: var(--accent-light);
     border: 1px solid var(--accent-border);
   }
 
   .badge--ok {
     background-color: var(--signal-ok-soft);
     color: var(--signal-ok);
-    border: 1px solid rgba(94, 196, 145, 0.32);
+    border: 1px solid rgba(79, 209, 165, 0.34);
   }
 
   .badge--gold {
     background-color: var(--star-gold-soft);
     color: var(--star-gold);
-    border: 1px solid rgba(229, 184, 92, 0.34);
+    border: 1px solid rgba(232, 190, 107, 0.34);
   }
 
   .badge--neutral {
