@@ -1,0 +1,591 @@
+@layer reset, base, theme, layout, components, utilities;
+
+@layer theme {
+  :root {
+    color-scheme: dark;
+
+    /* Core dark palette from fitness-gym-design-language.md */
+    --night: #0a0b09;
+    --coal: #121310;
+    --slab: #1b1c18;
+    --slab-up: #25261f;
+    --ink: #11120f;
+
+    /* Warm bone neutrals for high legibility on obsidian */
+    --bone: #f1eee6;
+    --bone-dim: rgba(241, 238, 230, 0.72);
+    --bone-faint: rgba(241, 238, 230, 0.48);
+    --stone: #8c897f;
+
+    /* Structural hairlines */
+    --line: rgba(241, 238, 230, 0.13);
+    --line-strong: rgba(241, 238, 230, 0.30);
+
+    /* Ember primary accent (thruster / beacon) */
+    --accent: #ff5b24;
+    --accent-deep: #c8400f;
+    --accent-soft: rgba(255, 91, 36, 0.12);
+    --accent-border: rgba(255, 91, 36, 0.42);
+
+    /* Natural cosmic semantic accents (restrained, zero neon clutter) */
+    --cosmos-haze: rgba(110, 132, 168, 0.08);
+    --star-gold: #e5b85c;
+    --star-gold-soft: rgba(229, 184, 92, 0.12);
+    --signal-ok: #5ec491;
+    --signal-ok-soft: rgba(94, 196, 145, 0.11);
+
+    /* Typography — Barlow Condensed (full native Vietnamese) + Be Vietnam Pro */
+    --font-display: 'Barlow Condensed', system-ui, -apple-system, sans-serif;
+    --font-body: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+    /* Radii — crisp architectural corners with natural softness */
+    --radius-xs: 4px;
+    --radius-sm: 6px;
+    --radius-md: 10px;
+    --radius-lg: 14px;
+    --radius-full: 999px;
+
+    /* Spacing & container */
+    --container-max: 1320px;
+    --page-pad: 18px;
+    --section-gap: clamp(64px, 8vw, 116px);
+
+    /* Motion */
+    --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+    --dur-fast: 160ms;
+    --dur-med: 280ms;
+  }
+
+  @media (min-width: 760px) {
+    :root {
+      --page-pad: 32px;
+    }
+  }
+
+  @media (min-width: 1200px) {
+    :root {
+      --page-pad: 56px;
+    }
+  }
+}
+
+@layer reset {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+    background-color: var(--night);
+    color: var(--bone);
+  }
+
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.6;
+    background-color: var(--night);
+    color: var(--bone);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    overflow-x: clip;
+  }
+
+  h1, h2, h3, h4, p, ul, ol, figure, blockquote {
+    margin: 0;
+  }
+
+  ul, ol {
+    padding: 0;
+    list-style: none;
+  }
+
+  button,
+  input,
+  textarea,
+  select {
+    font: inherit;
+    color: inherit;
+  }
+
+  button {
+    cursor: pointer;
+    background: none;
+    border: none;
+    padding: 0;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  img, svg {
+    display: block;
+    max-width: 100%;
+  }
+}
+
+@layer base {
+  ::selection {
+    background-color: var(--accent);
+    color: var(--ink);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
+
+  /* Custom subtle dark scrollbars */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: var(--night);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: var(--slab-up);
+    border-radius: var(--radius-full);
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--stone);
+  }
+
+  /* Native Modal Dialog rules (Modern Web Guidance) */
+  dialog:modal {
+    overscroll-behavior: contain;
+    margin: auto;
+    padding: 0;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-md);
+    background-color: var(--coal);
+    color: var(--bone);
+    max-width: min(860px, calc(100vw - 24px));
+    max-height: min(90dvh, 880px);
+    width: 100%;
+    box-shadow: 0 32px 80px rgba(0, 0, 0, 0.72);
+  }
+
+  dialog::backdrop {
+    overflow: hidden;
+    overscroll-behavior: contain;
+    background-color: rgba(6, 7, 6, 0.78);
+    backdrop-filter: blur(6px);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .btn,
+    .chip,
+    .surface-card,
+    .pass-card {
+      border: 1px solid CanvasText;
+    }
+  }
+}
+
+@layer layout {
+  .container {
+    width: 100%;
+    max-width: var(--container-max);
+    margin-inline: auto;
+    padding-inline: var(--page-pad);
+  }
+
+  .band {
+    position: relative;
+    padding-block: var(--section-gap);
+  }
+
+  .band--night {
+    background-color: var(--night);
+  }
+
+  .band--coal {
+    background-color: var(--coal);
+    border-block: 1px solid var(--line);
+  }
+
+  .section-head {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    margin-bottom: 44px;
+  }
+
+  @media (min-width: 960px) {
+    .section-head {
+      flex-direction: row;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 48px;
+      margin-bottom: 52px;
+    }
+  }
+
+  .section-head__lede {
+    max-width: 440px;
+    color: var(--bone-dim);
+    font-size: 15.5px;
+    line-height: 1.6;
+  }
+}
+
+@layer components {
+  /* Typography roles */
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--font-body);
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--bone-dim);
+  }
+
+  .eyebrow__dot {
+    width: 7px;
+    height: 7px;
+    border-radius: var(--radius-full);
+    background-color: var(--accent);
+    flex-shrink: 0;
+  }
+
+  .display-hero {
+    font-family: var(--font-display);
+    font-size: clamp(2.85rem, 5.2vw, 4.85rem);
+    font-weight: 900;
+    font-style: italic;
+    line-height: 1.04;
+    letter-spacing: -0.005em;
+    text-transform: uppercase;
+    color: var(--bone);
+  }
+
+  .display-page {
+    font-family: var(--font-display);
+    font-size: clamp(2.35rem, 4.6vw, 3.85rem);
+    font-weight: 900;
+    font-style: italic;
+    line-height: 1.06;
+    letter-spacing: -0.005em;
+    text-transform: uppercase;
+    color: var(--bone);
+  }
+
+  .heading-section {
+    font-family: var(--font-display);
+    font-size: clamp(2.15rem, 4vw, 3.35rem);
+    font-weight: 900;
+    line-height: 1.08;
+    letter-spacing: -0.005em;
+    text-transform: uppercase;
+    color: var(--bone);
+  }
+
+  .heading-card {
+    font-family: var(--font-display);
+    font-size: clamp(1.45rem, 2.2vw, 1.88rem);
+    font-weight: 800;
+    line-height: 1.12;
+    text-transform: uppercase;
+    color: var(--bone);
+  }
+
+  .ember {
+    color: var(--accent);
+  }
+
+  .ember-italic {
+    color: var(--accent);
+    font-style: italic;
+  }
+
+  .stat-num {
+    font-family: var(--font-display);
+    font-size: clamp(3rem, 5.5vw, 4.6rem);
+    font-weight: 900;
+    font-style: italic;
+    line-height: 0.92;
+    font-variant-numeric: tabular-nums;
+    color: var(--bone);
+  }
+
+  .mono {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Buttons — faithful to design.md (52px tall, condensed caps, crisp radius, arrow, bone hover on dark) */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 48px;
+    padding: 0 24px;
+    border-radius: var(--radius-xs);
+    font-family: var(--font-display);
+    font-size: 18px;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    line-height: 1;
+    white-space: nowrap;
+    transition:
+      background-color var(--dur-fast) var(--ease-out),
+      color var(--dur-fast) var(--ease-out),
+      border-color var(--dur-fast) var(--ease-out),
+      transform var(--dur-fast) var(--ease-out);
+  }
+
+  .btn--lg {
+    min-height: 52px;
+    padding: 0 28px;
+    font-size: 19px;
+  }
+
+  .btn--sm {
+    min-height: 38px;
+    padding: 0 16px;
+    font-size: 15px;
+    letter-spacing: 0.05em;
+  }
+
+  .btn--primary {
+    background-color: var(--accent);
+    color: var(--ink);
+    border: 1.5px solid var(--accent);
+  }
+
+  .btn--primary:hover:not(:disabled) {
+    background-color: var(--bone);
+    border-color: var(--bone);
+    color: var(--ink);
+  }
+
+  .btn--ghost {
+    background-color: transparent;
+    color: var(--bone);
+    border: 1.5px solid var(--line-strong);
+  }
+
+  .btn--ghost:hover:not(:disabled) {
+    border-color: var(--bone);
+    background-color: rgba(241, 238, 230, 0.06);
+  }
+
+  .btn--subtle {
+    background-color: var(--slab);
+    color: var(--bone);
+    border: 1px solid var(--line);
+  }
+
+  .btn--subtle:hover:not(:disabled) {
+    background-color: var(--slab-up);
+    border-color: var(--line-strong);
+  }
+
+  .btn--success {
+    background-color: var(--signal-ok-soft);
+    color: var(--signal-ok);
+    border: 1.5px solid rgba(94, 196, 145, 0.4);
+  }
+
+  .btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+
+  .btn:active:not(:disabled) {
+    transform: translateY(1px);
+  }
+
+  /* Chips — rounded-full, 1.5px outline, pressed fills ember on dark */
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 7px 14px;
+    border-radius: var(--radius-full);
+    border: 1.5px solid var(--line-strong);
+    background-color: transparent;
+    color: var(--bone-dim);
+    font-family: var(--font-body);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    line-height: 1.2;
+    transition:
+      background-color var(--dur-fast) var(--ease-out),
+      border-color var(--dur-fast) var(--ease-out),
+      color var(--dur-fast) var(--ease-out);
+  }
+
+  .chip:hover:not(:disabled) {
+    border-color: var(--bone);
+    color: var(--bone);
+  }
+
+  .chip[aria-pressed='true'],
+  .chip--active {
+    background-color: var(--accent);
+    border-color: var(--accent);
+    color: var(--ink);
+  }
+
+  .chip--muted {
+    border-width: 1px;
+    border-color: var(--line);
+    background-color: var(--slab-up);
+    color: var(--bone-dim);
+    font-weight: 600;
+    text-transform: none;
+    letter-spacing: 0.01em;
+    font-size: 12.5px;
+    padding: 5px 12px;
+  }
+
+  /* Surfaces */
+  .surface-card {
+    background-color: var(--slab);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
+    corner-shape: squircle;
+    transition:
+      border-color var(--dur-fast) var(--ease-out),
+      background-color var(--dur-fast) var(--ease-out);
+  }
+
+  .surface-card--interactive:hover {
+    border-color: var(--line-strong);
+  }
+
+  /* Underline inputs (from design.md) */
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .field__label {
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+    color: var(--bone-dim);
+  }
+
+  .field__input,
+  .field__textarea {
+    width: 100%;
+    background-color: transparent;
+    border: none;
+    border-bottom: 2px solid var(--line-strong);
+    padding: 10px 2px;
+    color: var(--bone);
+    font-size: 15px;
+    line-height: 1.5;
+    border-radius: 0;
+    transition: border-color var(--dur-fast) var(--ease-out);
+  }
+
+  .field__textarea {
+    background-color: rgba(10, 11, 9, 0.45);
+    border: 1px solid var(--line);
+    border-bottom: 2px solid var(--line-strong);
+    border-radius: var(--radius-sm);
+    padding: 12px 14px;
+    resize: vertical;
+    min-height: 82px;
+  }
+
+  .field__input::placeholder,
+  .field__textarea::placeholder {
+    color: var(--bone-faint);
+  }
+
+  .field__input:focus,
+  .field__textarea:focus {
+    outline: none;
+    border-bottom-color: var(--accent);
+  }
+
+  /* Status pill badges */
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 10px;
+    border-radius: var(--radius-full);
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  .badge--ember {
+    background-color: var(--accent-soft);
+    color: #ff7e52;
+    border: 1px solid var(--accent-border);
+  }
+
+  .badge--ok {
+    background-color: var(--signal-ok-soft);
+    color: var(--signal-ok);
+    border: 1px solid rgba(94, 196, 145, 0.32);
+  }
+
+  .badge--gold {
+    background-color: var(--star-gold-soft);
+    color: var(--star-gold);
+    border: 1px solid rgba(229, 184, 92, 0.34);
+  }
+
+  .badge--neutral {
+    background-color: var(--slab-up);
+    color: var(--bone-dim);
+    border: 1px solid var(--line);
+  }
+}
+
+@layer utilities {
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+}
